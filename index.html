@@ -1,0 +1,388 @@
+```html
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЭлектроСправочник</title>
+  <style>
+    :root {
+      --dark: #183b2d;
+      --green: #2b765a;
+      --lime: #d6f16a;
+      --paper: #f4f6f2;
+      --line: #dfe6df;
+      --muted: #64716b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: #17231f;
+      background: var(--paper);
+      font: 16px/1.55 system-ui, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    .wrap {
+      width: min(1050px, calc(100% - 32px));
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: #f4f6f2ee;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand { font-weight: 800; }
+    .nav a:last-child { color: var(--green); font-weight: 700; }
+
+    .hero {
+      margin: 34px 0;
+      padding: clamp(28px, 6vw, 60px);
+      border-radius: 24px;
+      color: white;
+      background: var(--dark);
+    }
+
+    .eyebrow {
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 12px 0;
+      font-size: clamp(38px, 7vw, 66px);
+      line-height: 1;
+      letter-spacing: -.05em;
+    }
+
+    .hero p { max-width: 570px; color: #d1ddd3; }
+
+    .button {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 11px 17px;
+      border-radius: 999px;
+      color: #17231f;
+      background: var(--lime);
+      font-weight: 800;
+    }
+
+    section { padding: 18px 0 42px; }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 38px);
+      letter-spacing: -.04em;
+    }
+
+    .muted { color: var(--muted); }
+
+    .tools {
+      display: grid;
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .search {
+      width: 100%;
+      padding: 15px 17px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: white;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #53615a;
+      background: white;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .filter.active {
+      border-color: var(--dark);
+      color: white;
+      background: var(--dark);
+    }
+
+    .count { color: var(--muted); font-size: 13px; }
+
+    .notice {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border: 1px solid #e8ddb9;
+      border-radius: 13px;
+      color: #66552f;
+      background: #fff9e9;
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: white;
+      transition: transform .18s, box-shadow .18s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px #183b2d14;
+    }
+
+    .icon {
+      display: inline-grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      color: var(--dark);
+      background: #e7f2eb;
+      font-size: 20px;
+    }
+
+    .tag {
+      float: right;
+      padding: 5px 9px;
+      border-radius: 999px;
+      color: var(--green);
+      background: #eff5e9;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .card h3 { margin: 0 0 5px; font-size: 19px; }
+    .card p { margin: 8px 0; color: var(--muted); font-size: 14px; }
+    .check { padding-top: 10px; border-top: 1px solid #edf0ec; color: var(--dark) !important; font-weight: 700; }
+
+    .empty {
+      display: none;
+      padding: 35px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    footer {
+      padding: 24px 0 35px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+      .nav { min-height: 60px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">⌁ ЭлектроСправочник</a>
+      <a href="#catalog">Каталог компонентов ↓</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Электроника — понятным языком</div>
+      <h1>Компоненты для ваших проектов</h1>
+      <p>Краткий справочник по контроллерам, датчикам и модулям: что это, для чего нужно и что проверить перед подключением.</p>
+      <a class="button" href="#catalog">Открыть справочник ↓</a>
+    </section>
+
+    <section id="catalog">
+      <h2>Найти компонент</h2>
+      <p class="muted">Ищите по названию или выберите категорию.</p>
+
+      <div class="tools">
+        <input id="search" class="search" type="search"
+          placeholder="Например: ESP32, датчик, питание…"
+          aria-label="Поиск по справочнику">
+
+        <div class="filters" aria-label="Категории">
+          <button class="filter active" data-category="all">Все</button>
+          <button class="filter" data-category="controllers">Контроллеры</button>
+          <button class="filter" data-category="sensors">Датчики</button>
+          <button class="filter" data-category="power">Питание</button>
+          <button class="filter" data-category="modules">Модули</button>
+        </div>
+
+        <div id="count" class="count" aria-live="polite"></div>
+      </div>
+
+      <div class="notice">
+        <strong>Перед подключением сверяйте документацию.</strong>
+        У разных плат могут отличаться распиновка, питание, уровни логики и допустимый ток.
+      </div>
+
+      <div id="cards" class="grid"></div>
+      <div id="empty" class="empty">Ничего не найдено. Попробуйте другой запрос.</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">ЭлектроСправочник · Учебный проект. Краткие описания не заменяют документацию производителя.</div>
+  </footer>
+
+  <script>
+    const components = [
+      {
+        name: "ESP32 DevKit",
+        category: "controllers",
+        label: "Контроллер",
+        icon: "⌘",
+        description: "Плата с Wi‑Fi и Bluetooth для IoT, телеметрии и беспроводного управления.",
+        check: "Проверьте уровни логики 3,3 В.",
+        keywords: "esp32 wifi bluetooth микроконтроллер"
+      },
+      {
+        name: "Arduino Nano",
+        category: "controllers",
+        label: "Контроллер",
+        icon: "▦",
+        description: "Компактная плата для простых проектов, учебных стендов и подключения датчиков.",
+        check: "Сверьте версию платы и напряжение.",
+        keywords: "arduino nano микроконтроллер"
+      },
+      {
+        name: "Raspberry Pi Pico",
+        category: "controllers",
+        label: "Контроллер",
+        icon: "◉",
+        description: "Плата для управления периферией, экспериментов и учебных проектов.",
+        check: "Wi‑Fi есть у версии Pico W.",
+        keywords: "raspberry pi pico rp2040 контроллер"
+      },
+      {
+        name: "INA219",
+        category: "sensors",
+        label: "Датчик",
+        icon: "⌁",
+        description: "Модуль для измерения тока и напряжения с передачей данных по I²C.",
+        check: "Проверьте шунт и диапазон модуля.",
+        keywords: "ina219 датчик тока напряжения i2c"
+      },
+      {
+        name: "MPU‑6050",
+        category: "sensors",
+        label: "Датчик",
+        icon: "⌖",
+        description: "Акселерометр и гироскоп для проектов, связанных с движением и наклоном.",
+        check: "Проверьте интерфейс и уровни сигнала.",
+        keywords: "mpu6050 датчик акселерометр гироскоп"
+      },
+      {
+        name: "DC‑DC Buck",
+        category: "power",
+        label: "Питание",
+        icon: "↘",
+        description: "Понижающий преобразователь для питания платы или отдельного узла.",
+        check: "Уточните допустимый ток и охлаждение.",
+        keywords: "dc dc buck преобразователь питание напряжение"
+      },
+      {
+        name: "OLED SSD1306",
+        category: "modules",
+        label: "Дисплей",
+        icon: "▤",
+        description: "Небольшой экран для вывода показаний, меню и состояния устройства.",
+        check: "Сверьте размер экрана и адрес I²C.",
+        keywords: "oled ssd1306 экран дисплей i2c"
+      },
+      {
+        name: "WS2812B",
+        category: "modules",
+        label: "Индикация",
+        icon: "✳",
+        description: "Адресные RGB‑светодиоды, цветом каждого можно управлять отдельно.",
+        check: "Для длинной ленты проверьте питание.",
+        keywords: "ws2812b светодиоды rgb лента"
+      }
+    ];
+
+    const cards = document.querySelector("#cards");
+    const search = document.querySelector("#search");
+    const count = document.querySelector("#count");
+    const empty = document.querySelector("#empty");
+    const filters = [...document.querySelectorAll(".filter")];
+    let activeCategory = "all";
+
+    function render() {
+      const query = search.value.trim().toLocaleLowerCase("ru");
+
+      const shown = components.filter(item => {
+        const matchesCategory =
+          activeCategory === "all" || item.category === activeCategory;
+        const text = `${item.name} ${item.label} ${item.description} ${item.keywords}`
+          .toLocaleLowerCase("ru");
+        return matchesCategory && text.includes(query);
+      });
+
+      cards.innerHTML = shown.map(item => `
+        <article class="card">
+          <span class="tag">${item.label}</span>
+          <span class="icon" aria-hidden="true">${item.icon}</span>
+          <h3>${item.name}</h3>
+          <p>${item.description}</p>
+          <p class="check">${item.check}</p>
+        </article>
+      `).join("");
+
+      count.textContent = `Показано ${shown.length} из ${components.length}`;
+      empty.style.display = shown.length ? "none" : "block";
+    }
+
+    search.addEventListener("input", render);
+
+    filters.forEach(button => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.category;
+        filters.forEach(item => item.classList.toggle("active", item === button));
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
+```
